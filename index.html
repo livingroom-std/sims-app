@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIMS — Login & Presensi</title>
+  <title>SIMS — Presensi, Rekap & BK</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -39,21 +39,16 @@
       line-height: 1.45;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
     .hidden { display: none !important; }
 
-    /* Card dasar */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 20px;
+      margin-bottom: 16px;
     }
 
     /* Login */
@@ -64,11 +59,7 @@
       justify-content: center;
       padding: 16px;
     }
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      padding: 28px 24px;
-    }
+    .login-card { width: 100%; max-width: 420px; padding: 28px 24px; margin-bottom: 0; }
     .brand-badge {
       display: inline-block;
       background: var(--primary-soft);
@@ -82,15 +73,16 @@
     }
     h1 { margin: 0 0 6px; font-size: 22px; }
     h2 { margin: 0; font-size: 17px; }
+    h3 { margin: 0 0 10px; font-size: 15px; }
     .subtitle { margin: 0 0 20px; color: var(--text-muted); font-size: 14px; }
 
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     input[type="email"],
     input[type="password"],
@@ -100,16 +92,16 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 14px;
       font-family: inherit;
       color: var(--text);
       background: #fff;
-      min-height: 42px;
+      min-height: 40px;
     }
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 68px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
       outline: 2px solid #c7d2fe;
       border-color: var(--primary);
@@ -122,28 +114,21 @@
       gap: 6px;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 10px 16px;
-      min-height: 42px;
-      font-size: 14px;
+      padding: 9px 15px;
+      min-height: 40px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: #cbd5e1;
-    }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: #cbd5e1; }
     .btn-secondary:hover:not(:disabled) { background: var(--surface-muted); }
+    .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
-    /* Alert / Banner */
     .alert {
       padding: 11px 14px;
       border-radius: 10px;
@@ -156,14 +141,13 @@
     .alert-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fde68a; }
     .alert-info { background: var(--info-bg); color: var(--info-text); border-color: #bae6fd; }
 
-    /* Header dashboard */
+    /* Header & Navigasi Utama */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
       padding: 16px 20px;
     }
     .school-title { font-size: 18px; font-weight: 700; margin: 0; }
@@ -179,14 +163,38 @@
       color: var(--primary);
     }
 
-    /* Mode Tabs */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Sub-tabs */
     .tabs {
       display: inline-flex;
       background: #e2e8f0;
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 11px;
       gap: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
     .tab-btn {
       border: none;
@@ -194,8 +202,8 @@
       color: var(--text-muted);
       font-weight: 600;
       font-size: 13px;
-      padding: 8px 16px;
-      border-radius: 9px;
+      padding: 7px 14px;
+      border-radius: 8px;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -204,25 +212,31 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
-    /* Grid Kontrol */
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 700px) {
-      .controls-grid { grid-template-columns: 1fr; }
+    /* Grid Helper */
+    .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-2-eq, .grid-4, .grid-3 { grid-template-columns: 1fr; }
     }
 
-    /* Strip Statistik terpisah secara visual */
+    /* Strip Statistik Terpisah */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 10px;
-      margin: 16px 0;
+      margin-bottom: 16px;
+    }
+    .stats-strip-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
     }
     @media (max-width: 760px) {
       .stats-strip { grid-template-columns: repeat(3, 1fr); }
+      .stats-strip-4 { grid-template-columns: repeat(2, 1fr); }
     }
     .stat-box {
       background: var(--surface);
@@ -234,34 +248,39 @@
     }
     .stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
     .stat-lbl { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
-    .stat-h .stat-val { color: var(--ok-text); }
-    .stat-s .stat-val { color: var(--warn-text); }
-    .stat-i .stat-val { color: var(--info-text); }
-    .stat-a .stat-val { color: var(--danger-text); }
-    .stat-t .stat-val { color: var(--late-text); }
+    .c-ok { color: var(--ok-text); }
+    .c-warn { color: var(--warn-text); }
+    .c-info { color: var(--info-text); }
+    .c-danger { color: var(--danger-text); }
+    .c-late { color: var(--late-text); }
 
-    /* Baris toolbar daftar siswa */
-    .roster-header {
+    /* Pills & Badges */
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill-info { background: var(--info-bg); color: var(--info-text); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger-text); }
+    .pill-late { background: var(--late-bg); color: var(--late-text); }
+    .pill-muted { background: #e2e8f0; color: #334155; }
+
+    /* Daftar Siswa Presensi */
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .session-pill {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .pill-saved { background: var(--ok-bg); color: var(--ok-text); }
-    .pill-draft { background: var(--warn-bg); color: var(--warn-text); }
-
-    /* Daftar siswa */
     .student-row {
       display: grid;
       grid-template-columns: minmax(190px, 1.3fr) auto minmax(170px, 1fr);
@@ -274,22 +293,15 @@
       margin-bottom: 10px;
     }
     @media (max-width: 820px) {
-      .student-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
+      .student-row { grid-template-columns: 1fr; gap: 10px; }
     }
-    .stu-name { font-weight: 700; font-size: 15px; }
+    .stu-name { font-weight: 700; font-size: 14.5px; }
     .stu-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    .status-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .status-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .status-btn {
-      min-width: 44px;
-      min-height: 40px;
+      min-width: 42px;
+      min-height: 38px;
       border-radius: 9px;
       border: 1px solid #cbd5e1;
       background: #fff;
@@ -297,7 +309,7 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      padding: 0 10px;
+      padding: 0 9px;
     }
     .status-btn[data-status="H"].active { background: var(--ok-bg); color: var(--ok-text); border-color: #86efac; }
     .status-btn[data-status="S"].active { background: var(--warn-bg); color: var(--warn-text); border-color: #fcd34d; }
@@ -305,15 +317,8 @@
     .status-btn[data-status="A"].active { background: var(--danger-bg); color: var(--danger-text); border-color: #fda4af; }
     .status-btn[data-status="T"].active { background: var(--late-bg); color: var(--late-text); border-color: #c4b5fd; }
 
-    .note-col {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .late-input {
-      width: 90px !important;
-      flex-shrink: 0;
-    }
+    .note-col { display: flex; gap: 8px; align-items: center; }
+    .late-input { width: 86px !important; flex-shrink: 0; }
 
     .footer-actions {
       display: flex;
@@ -321,11 +326,82 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
-    .legend { font-size: 12px; color: var(--text-muted); }
+    .muted-note { font-size: 12px; color: var(--text-muted); }
+
+    /* Tabel Rekap & Ringkasan Poin */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: center; }
+
+    /* Kartu Kejadian BK */
+    .incident-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-muted);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .inc-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .inc-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .inc-body { font-size: 13.5px; color: var(--text); margin: 4px 0; }
+    .inc-action {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* Modal Sederhana */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
   </style>
 </head>
 <body>
@@ -334,11 +410,11 @@
   <div id="loginView" class="login-wrap">
     <div class="card login-card">
       <span class="brand-badge">SIMS SEKOLAH</span>
-      <h1>Masuk Akun Guru</h1>
-      <p class="subtitle">Gunakan email & kata sandi yang sudah terdaftar di Supabase Auth.</p>
+      <h1>Masuk Akun Guru / Staf</h1>
+      <p class="subtitle">Gunakan email & kata sandi yang terdaftar di Supabase Auth.</p>
 
       <div id="configWarning" class="alert alert-warn hidden">
-        Konfigurasi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> belum diisi di dalam file <code>index.html</code>.
+        Konfigurasi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> belum diisi di file <code>index.html</code>.
       </div>
       <div id="loginAlert" class="alert alert-error hidden"></div>
 
@@ -356,7 +432,7 @@
     </div>
   </div>
 
-  <!-- VIEW 2: DASHBOARD PRESENSI -->
+  <!-- VIEW 2: DASHBOARD UTAMA -->
   <div id="appView" class="container hidden">
     <header class="card topbar">
       <div>
@@ -367,78 +443,299 @@
       <button id="logoutBtn" class="btn btn-secondary" type="button">Keluar</button>
     </header>
 
+    <nav class="main-nav" aria-label="Menu Utama">
+      <button id="navAttendance" class="nav-btn active" type="button">Presensi</button>
+      <button id="navRecap" class="nav-btn" type="button">Rekap Kehadiran</button>
+      <button id="navBk" class="nav-btn" type="button">Pelanggaran & Prestasi (BK)</button>
+    </nav>
+
     <div id="appAlert" class="alert hidden"></div>
 
-    <!-- Pilihan Mode & Filter -->
-    <section class="card">
-      <div class="tabs" role="tablist">
-        <button id="tabHomeroom" class="tab-btn active" type="button">Presensi Harian (Wali Kelas)</button>
-        <button id="tabSubject" class="tab-btn" type="button">Presensi Mapel (Per-JP)</button>
-      </div>
-
-      <div class="controls-grid">
-        <div class="field">
-          <label id="targetLabel" for="targetSelect">Pilih Kelas</label>
-          <select id="targetSelect"></select>
+    <!-- ================================================
+         PANEL 1: INPUT PRESENSI
+         ================================================ -->
+    <div id="panelAttendance">
+      <section class="card">
+        <div class="tabs" role="tablist">
+          <button id="tabHomeroom" class="tab-btn active" type="button">Presensi Harian (Wali Kelas)</button>
+          <button id="tabSubject" class="tab-btn" type="button">Presensi Mapel (Per-JP)</button>
         </div>
-        <div class="field">
-          <label for="sessionDate">Tanggal Presensi</label>
-          <input id="sessionDate" type="date" />
-        </div>
-      </div>
 
-      <div id="scopeNotice" class="alert alert-info hidden" style="margin-bottom:0; margin-top:4px;"></div>
-
-      <div class="field" style="margin-top:12px; margin-bottom:0;">
-        <label id="journalLabel" for="journalInput">Catatan Harian / Jurnal Mengajar (opsional)</label>
-        <textarea id="journalInput" placeholder="Contoh: Materi bilangan bulat & latihan soal hal. 12"></textarea>
-      </div>
-    </section>
-
-    <!-- Strip Ringkasan Terpisah -->
-    <section class="stats-strip" aria-label="Ringkasan Kehadiran">
-      <div class="stat-box"><div id="statTotal" class="stat-val">0</div><div class="stat-lbl">Total Siswa</div></div>
-      <div class="stat-box stat-h"><div id="statH" class="stat-val">0</div><div class="stat-lbl">Hadir (H)</div></div>
-      <div class="stat-box stat-s"><div id="statS" class="stat-val">0</div><div class="stat-lbl">Sakit (S)</div></div>
-      <div class="stat-box stat-i"><div id="statI" class="stat-val">0</div><div class="stat-lbl">Izin (I)</div></div>
-      <div class="stat-box stat-a"><div id="statA" class="stat-val">0</div><div class="stat-lbl">Alfa (A)</div></div>
-      <div class="stat-box stat-t"><div id="statT" class="stat-val">0</div><div class="stat-lbl">Terlambat (T)</div></div>
-    </section>
-
-    <!-- Kartu Daftar Siswa -->
-    <section class="card">
-      <div class="roster-header">
-        <div>
-          <h2 id="rosterTitle">Daftar Siswa</h2>
-          <div style="margin-top:6px;">
-            <span id="sessionBadge" class="session-pill pill-draft">Memuat...</span>
+        <div class="grid-2">
+          <div class="field">
+            <label id="targetLabel" for="targetSelect">Pilih Kelas</label>
+            <select id="targetSelect"></select>
+          </div>
+          <div class="field">
+            <label for="sessionDate">Tanggal Presensi</label>
+            <input id="sessionDate" type="date" />
           </div>
         </div>
-        <button id="markAllPresentBtn" class="btn btn-secondary" type="button">Tandai Semua Hadir</button>
-      </div>
 
-      <div id="rosterList"></div>
+        <div id="scopeNotice" class="alert alert-info hidden" style="margin-bottom:8px;"></div>
 
-      <div class="footer-actions">
-        <span class="legend">Kode: <strong>H</strong> Hadir · <strong>S</strong> Sakit · <strong>I</strong> Izin · <strong>A</strong> Alfa · <strong>T</strong> Terlambat</span>
-        <button id="saveBtn" class="btn btn-primary" type="button">Simpan Presensi</button>
-      </div>
-    </section>
+        <div class="field" style="margin-bottom:0;">
+          <label id="journalLabel" for="journalInput">Catatan Harian / Jurnal Mengajar (opsional)</label>
+          <textarea id="journalInput" placeholder="Contoh: Materi bilangan bulat & latihan soal hal. 12"></textarea>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Ringkasan Kehadiran Sesi">
+        <div class="stat-box"><div id="statTotal" class="stat-val">0</div><div class="stat-lbl">Total Siswa</div></div>
+        <div class="stat-box"><div id="statH" class="stat-val c-ok">0</div><div class="stat-lbl">Hadir (H)</div></div>
+        <div class="stat-box"><div id="statS" class="stat-val c-warn">0</div><div class="stat-lbl">Sakit (S)</div></div>
+        <div class="stat-box"><div id="statI" class="stat-val c-info">0</div><div class="stat-lbl">Izin (I)</div></div>
+        <div class="stat-box"><div id="statA" class="stat-val c-danger">0</div><div class="stat-lbl">Alfa (A)</div></div>
+        <div class="stat-box"><div id="statT" class="stat-val c-late">0</div><div class="stat-lbl">Terlambat (T)</div></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2 id="rosterTitle">Daftar Siswa</h2>
+            <div style="margin-top:6px;">
+              <span id="sessionBadge" class="pill pill-warn">Memuat...</span>
+            </div>
+          </div>
+          <button id="markAllPresentBtn" class="btn btn-secondary" type="button">Tandai Semua Hadir</button>
+        </div>
+
+        <div id="rosterList"></div>
+
+        <div class="footer-actions">
+          <span class="muted-note">Kode: <strong>H</strong> Hadir · <strong>S</strong> Sakit · <strong>I</strong> Izin · <strong>A</strong> Alfa · <strong>T</strong> Terlambat</span>
+          <button id="saveBtn" class="btn btn-primary" type="button">Simpan Presensi</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================
+         PANEL 2: REKAP KEHADIRAN & CSV
+         ================================================ -->
+    <div id="panelRecap" class="hidden">
+      <section class="card">
+        <div class="section-head">
+          <h2>Filter Rekap Kehadiran</h2>
+          <button id="exportCsvBtn" class="btn btn-secondary" type="button" disabled>Unduh CSV</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="field">
+            <label for="recapClassSelect">Kelas</label>
+            <select id="recapClassSelect"></select>
+          </div>
+          <div class="field">
+            <label for="recapScopeSelect">Cakupan Sesi</label>
+            <select id="recapScopeSelect">
+              <option value="HOMEROOM">Harian (Wali Kelas)</option>
+              <option value="SUBJECT">Per-JP (Mapel)</option>
+              <option value="ALL">Semua Sesi Terlihat</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="recapStartDate">Dari Tanggal</label>
+            <input id="recapStartDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="recapEndDate">Sampai Tanggal</label>
+            <input id="recapEndDate" type="date" />
+          </div>
+        </div>
+
+        <div class="footer-actions" style="margin-top:4px; padding-top:10px;">
+          <span class="muted-note">Guru mapel hanya melihat sesi mapel miliknya (dibatasi RLS); Wali Kelas melihat seluruh sesi kelas walinya. Rumus % Hadir = (H + T) / total catatan.</span>
+          <button id="loadRecapBtn" class="btn btn-primary" type="button">Tampilkan Rekap</button>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Total Rekap Periode">
+        <div class="stat-box"><div id="rStatSess" class="stat-val">0</div><div class="stat-lbl">Jml Sesi</div></div>
+        <div class="stat-box"><div id="rStatH" class="stat-val c-ok">0</div><div class="stat-lbl">Hadir (H)</div></div>
+        <div class="stat-box"><div id="rStatS" class="stat-val c-warn">0</div><div class="stat-lbl">Sakit (S)</div></div>
+        <div class="stat-box"><div id="rStatI" class="stat-val c-info">0</div><div class="stat-lbl">Izin (I)</div></div>
+        <div class="stat-box"><div id="rStatA" class="stat-val c-danger">0</div><div class="stat-lbl">Alfa (A)</div></div>
+        <div class="stat-box"><div id="rStatT" class="stat-val c-late">0</div><div class="stat-lbl">Terlambat (T)</div></div>
+      </section>
+
+      <section class="card">
+        <h3>Rekap per Siswa</h3>
+        <div id="recapTableWrap" class="table-wrap">
+          <div class="alert alert-info" style="margin-bottom:0;">Klik "Tampilkan Rekap" untuk memuat data.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Riwayat Sesi pada Rentang Tanggal</h3>
+        <div id="recapSessionsWrap" class="table-wrap">
+          <p class="muted-note">Belum ada data dimuat.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================
+         PANEL 3: PELANGGARAN & PRESTASI (BK)
+         ================================================ -->
+    <div id="panelBk" class="hidden">
+      <section class="stats-strip-4" aria-label="Ringkasan Catatan BK">
+        <div class="stat-box"><div id="bkStatTotal" class="stat-val">0</div><div class="stat-lbl">Total Catatan</div></div>
+        <div class="stat-box"><div id="bkStatViol" class="stat-val c-danger">0</div><div class="stat-lbl">Pelanggaran</div></div>
+        <div class="stat-box"><div id="bkStatMerit" class="stat-val c-ok">0</div><div class="stat-lbl">Prestasi</div></div>
+        <div class="stat-box"><div id="bkStatOpen" class="stat-val c-warn">0</div><div class="stat-lbl">Status OPEN</div></div>
+      </section>
+
+      <!-- Form Catat Kejadian (disembunyikan jika hanya KEPSEK read-only) -->
+      <section id="bkFormCard" class="card">
+        <div class="section-head">
+          <h2>Catat Pelanggaran / Prestasi</h2>
+          <span class="pill pill-info">Poin dikunci otomatis oleh server</span>
+        </div>
+
+        <form id="bkForm">
+          <div class="grid-3">
+            <div class="field">
+              <label for="bkYearSelect">Tahun Ajaran</label>
+              <select id="bkYearSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="bkClassSelect">Filter Kelas</label>
+              <select id="bkClassSelect"></select>
+            </div>
+            <div class="field">
+              <label for="bkStudentSelect">Nama Siswa</label>
+              <select id="bkStudentSelect" required></select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="bkRuleSelect">Jenis Pelanggaran / Prestasi</label>
+              <select id="bkRuleSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="bkDate">Tanggal Kejadian</label>
+              <input id="bkDate" type="date" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bkDesc">Kronologi / Keterangan</label>
+            <textarea id="bkDesc" placeholder="Contoh: Terlambat datang jam 07.25 karena hujan deras"></textarea>
+          </div>
+
+          <div id="bkStaffOnlyFields" class="grid-2 hidden">
+            <div class="field">
+              <label for="bkActionInput">Tindak Lanjut BK (opsional)</label>
+              <input id="bkActionInput" type="text" placeholder="Contoh: Pembinaan lisan & catat di buku BK" />
+            </div>
+            <div class="field">
+              <label for="bkStatusSelect">Status Awal</label>
+              <select id="bkStatusSelect">
+                <option value="OPEN">OPEN</option>
+                <option value="HANDLED">HANDLED</option>
+                <option value="ESCALATED">ESCALATED</option>
+                <option value="CLOSED">CLOSED</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="footer-actions" style="margin-top:6px; padding-top:10px;">
+            <span id="bkRoleHint" class="muted-note"></span>
+            <button id="bkSubmitBtn" type="submit" class="btn btn-primary">Simpan Catatan</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Akumulasi Poin per Siswa -->
+      <section class="card">
+        <h3>Akumulasi Poin Siswa (dari Catatan Terlihat)</h3>
+        <div id="bkSummaryWrap" class="table-wrap">
+          <p class="muted-note">Belum ada catatan.</p>
+        </div>
+      </section>
+
+      <!-- Riwayat Catatan Kejadian -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Riwayat Kejadian</h2>
+          <button id="bkRefreshBtn" class="btn btn-secondary btn-sm" type="button">Muat Ulang</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="bkFilterType">Filter Jenis</label>
+            <select id="bkFilterType">
+              <option value="ALL">Semua Jenis</option>
+              <option value="VIOLATION">Pelanggaran</option>
+              <option value="MERIT">Prestasi</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="bkFilterStatus">Filter Status</label>
+            <select id="bkFilterStatus">
+              <option value="ALL">Semua Status</option>
+              <option value="OPEN">OPEN</option>
+              <option value="HANDLED">HANDLED</option>
+              <option value="ESCALATED">ESCALATED</option>
+              <option value="CLOSED">CLOSED</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="bkFilterSearch">Cari Nama / Aturan</label>
+            <input id="bkFilterSearch" type="text" placeholder="Ketik nama siswa..." />
+          </div>
+        </div>
+
+        <div id="bkListWrap"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL TINDAK LANJUT / EDIT BK -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <h2 id="editModalTitle" style="margin-bottom:6px;">Tindak Lanjut Catatan</h2>
+      <p id="editModalMeta" class="subtitle" style="margin-bottom:14px;"></p>
+
+      <div id="editModalError" class="alert alert-error hidden"></div>
+
+      <form id="editIncidentForm">
+        <input type="hidden" id="editIncidentId" />
+        <div class="field">
+          <label for="editDesc">Kronologi / Keterangan</label>
+          <textarea id="editDesc"></textarea>
+        </div>
+        <div id="editBkFields" class="hidden">
+          <div class="field">
+            <label for="editStatus">Status Penanganan</label>
+            <select id="editStatus">
+              <option value="OPEN">OPEN</option>
+              <option value="HANDLED">HANDLED</option>
+              <option value="ESCALATED">ESCALATED</option>
+              <option value="CLOSED">CLOSED</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editActionTaken">Tindak Lanjut / Pembinaan</label>
+            <textarea id="editActionTaken" placeholder="Contoh: Pemanggilan siswa & koordinasi wali kelas"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="editCancelBtn" class="btn btn-secondary" type="button">Batal</button>
+          <button id="editSaveBtn" class="btn btn-primary" type="submit">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
     // ============================================================
-    // KONFIGURASI — GANTI DENGAN MILIK PROYEK sims-dev KAMU
+    // KONFIGURASI — ISI KEMBALI DENGAN MILIK PROYEK sims-dev KAMU
     // (Hanya gunakan URL & kunci publik anon / publishable!)
     // ============================================================
     const SUPABASE_URL = 'https://gvnrboebbkvcfxamufoa.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Lx7m8zpiElCZP1Aw6-8VCQ_FqXd7Wt2';
 
-    const DAY_NAMES = {
-      1: 'Senin', 2: 'Selasa', 3: 'Rabu', 4: 'Kamis',
-      5: 'Jumat', 6: 'Sabtu', 7: 'Minggu'
-    };
-
+    const DAY_NAMES = { 1: 'Senin', 2: 'Selasa', 3: 'Rabu', 4: 'Kamis', 5: 'Jumat', 6: 'Sabtu', 7: 'Minggu' };
     const STATUS_LIST = ['H', 'S', 'I', 'A', 'T'];
 
     const state = {
@@ -447,24 +744,34 @@
       staff: null,
       school: null,
       roles: [],
-      terms: [],
+      roleCodes: new Set(),
       academicYears: [],
+      terms: [],
       classrooms: [],
       homeroomOptions: [],
       subjectSlotOptions: [],
       subjectsMap: new Map(),
       roomsMap: new Map(),
       taMap: new Map(),
+      staffById: new Map(),
+      staffByUserId: new Map(),
+      behaviorRules: [],
+      behaviorRuleMap: new Map(),
+      studentsCache: new Map(),
+      bkEnrollments: [],
+      bkIncidents: [],
+      recapRows: [],
+      recapMeta: null,
+      activeNav: 'ATTENDANCE',
       mode: 'HOMEROOM',
       currentSessionId: null,
       currentTerm: null,
       currentClassroomId: null,
       currentSlot: null,
       students: [],
-      records: {} // student_id -> { status, late_mins, note }
+      records: {}
     };
 
-    // Util
     const el = (id) => document.getElementById(id);
 
     function escapeHtml(value) {
@@ -476,15 +783,35 @@
         .replace(/'/g, '&#39;');
     }
 
+    function csvCell(value) {
+      let s = String(value ?? '');
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
     function getTodayLocal() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMonthStartLocal() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
     }
 
     function getIsoDayOfWeek(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const jsDay = new Date(y, m - 1, d).getDay();
       return jsDay === 0 ? 7 : jsDay;
+    }
+
+    function isAdminOrBk() {
+      return state.roleCodes.has('ADMIN') || state.roleCodes.has('BK');
+    }
+
+    function canReportBk() {
+      return state.roleCodes.has('ADMIN') || state.roleCodes.has('BK') ||
+             state.roleCodes.has('GURU') || state.roleCodes.has('WALI_KELAS');
     }
 
     function showLoginAlert(msg) {
@@ -511,7 +838,11 @@
 
     // Boot
     document.addEventListener('DOMContentLoaded', async () => {
-      el('sessionDate').value = getTodayLocal();
+      const today = getTodayLocal();
+      el('sessionDate').value = today;
+      el('recapStartDate').value = getMonthStartLocal();
+      el('recapEndDate').value = today;
+      el('bkDate').value = today;
 
       if (!isConfigReady()) {
         el('configWarning').classList.remove('hidden');
@@ -520,38 +851,50 @@
       }
 
       state.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
       bindEvents();
 
       const { data: { session } } = await state.sb.auth.getSession();
-      if (session?.user) {
-        await enterDashboard(session.user);
-      }
+      if (session?.user) await enterDashboard(session.user);
     });
 
     function bindEvents() {
       el('loginForm').addEventListener('submit', handleLogin);
       el('logoutBtn').addEventListener('click', handleLogout);
 
+      el('navAttendance').addEventListener('click', () => switchNav('ATTENDANCE'));
+      el('navRecap').addEventListener('click', () => switchNav('RECAP'));
+      el('navBk').addEventListener('click', () => switchNav('BK'));
+
+      // Presensi
       el('tabHomeroom').addEventListener('click', () => switchMode('HOMEROOM'));
       el('tabSubject').addEventListener('click', () => switchMode('SUBJECT'));
-
       el('targetSelect').addEventListener('change', loadAttendanceForSelection);
       el('sessionDate').addEventListener('change', loadAttendanceForSelection);
-
       el('markAllPresentBtn').addEventListener('click', () => {
         state.students.forEach((s) => {
-          state.records[s.id] = {
-            ...(state.records[s.id] || {}),
-            status: 'H',
-            late_mins: 0
-          };
+          state.records[s.id] = { ...(state.records[s.id] || {}), status: 'H', late_mins: 0 };
         });
         renderRoster();
         updateStats();
       });
-
       el('saveBtn').addEventListener('click', saveAttendance);
+
+      // Rekap
+      el('loadRecapBtn').addEventListener('click', loadRecap);
+      el('exportCsvBtn').addEventListener('click', exportRecapCsv);
+
+      // BK
+      el('bkYearSelect').addEventListener('change', loadBkData);
+      el('bkClassSelect').addEventListener('change', renderBkStudentOptions);
+      el('bkForm').addEventListener('submit', submitBkIncident);
+      el('bkRefreshBtn').addEventListener('click', loadBkData);
+      el('bkFilterType').addEventListener('change', renderBkIncidents);
+      el('bkFilterStatus').addEventListener('change', renderBkIncidents);
+      el('bkFilterSearch').addEventListener('input', renderBkIncidents);
+
+      // Modal edit
+      el('editCancelBtn').addEventListener('click', closeEditModal);
+      el('editIncidentForm').addEventListener('submit', saveIncidentEdit);
     }
 
     async function handleLogin(e) {
@@ -561,19 +904,17 @@
       btn.disabled = true;
       btn.textContent = 'Memeriksa...';
 
-      const email = el('loginEmail').value.trim();
-      const password = el('loginPassword').value;
-
-      const { data, error } = await state.sb.auth.signInWithPassword({ email, password });
+      const { data, error } = await state.sb.auth.signInWithPassword({
+        email: el('loginEmail').value.trim(),
+        password: el('loginPassword').value
+      });
 
       btn.disabled = false;
       btn.textContent = 'Masuk';
-
       if (error) {
         showLoginAlert(`Gagal masuk: ${error.message}`);
         return;
       }
-
       await enterDashboard(data.user);
     }
 
@@ -590,7 +931,6 @@
       showAppAlert('');
 
       try {
-        // 1. Ambil profil user aplikasi
         const { data: appUser, error: uErr } = await state.sb
           .from('users')
           .select('id, school_id, username, email')
@@ -605,71 +945,78 @@
         }
         state.appUser = appUser;
 
-        // 2. Ambil data referensi & peran secara paralel
         const [
-          schoolRes, staffRes, urRes, ayRes, termsRes,
-          roomsRes, subjectsRes, classRes, taRes, slotsRes
+          schoolRes, staffAllRes, urRes, ayRes, termsRes,
+          roomsRes, subjectsRes, classRes, taRes, slotsRes, rulesRes
         ] = await Promise.all([
           state.sb.from('schools').select('id, npsn, name').eq('id', appUser.school_id).single(),
-          state.sb.from('staff').select('id, full_name, nip, staff_type').eq('user_id', appUser.id).maybeSingle(),
+          state.sb.from('staff').select('id, user_id, full_name, nip, staff_type').eq('school_id', appUser.school_id),
           state.sb.from('user_roles').select('roles(code, name)').eq('user_id', appUser.id),
-          state.sb.from('academic_years').select('id, name, is_active').eq('school_id', appUser.school_id).order('is_active', { ascending: false }),
+          state.sb.from('academic_years').select('id, name, start_date, end_date, is_active').eq('school_id', appUser.school_id).order('is_active', { ascending: false }),
           state.sb.from('terms').select('id, academic_year_id, term_type, name, start_date, end_date, is_locked').order('start_date', { ascending: true }),
           state.sb.from('rooms').select('id, code, name').eq('school_id', appUser.school_id),
           state.sb.from('subjects').select('id, code, name').eq('school_id', appUser.school_id),
           state.sb.from('classrooms').select('id, academic_year_id, grade_level, name, homeroom_teacher_id').order('name', { ascending: true }),
           state.sb.from('teaching_assignments').select('id, term_id, classroom_id, subject_id, teacher_id'),
-          state.sb.from('timetable_slots').select('id, term_id, teaching_assignment_id, classroom_id, teacher_id, room_id, day_of_week, period_number, start_time, end_time').order('day_of_week').order('period_number')
+          state.sb.from('timetable_slots').select('id, term_id, teaching_assignment_id, classroom_id, teacher_id, room_id, day_of_week, period_number, start_time, end_time').order('day_of_week').order('period_number'),
+          state.sb.from('behavior_rules').select('id, code, rule_type, category, title, points, severity').eq('school_id', appUser.school_id).order('rule_type', { ascending: false }).order('code', { ascending: true })
         ]);
 
-        for (const r of [schoolRes, staffRes, urRes, ayRes, termsRes, roomsRes, subjectsRes, classRes, taRes, slotsRes]) {
+        for (const r of [schoolRes, staffAllRes, urRes, ayRes, termsRes, roomsRes, subjectsRes, classRes, taRes, slotsRes, rulesRes]) {
           if (r.error) throw r.error;
         }
 
         state.school = schoolRes.data;
-        state.staff = staffRes.data;
+        const allStaff = staffAllRes.data || [];
+        state.staffById = new Map(allStaff.map((s) => [s.id, s]));
+        state.staffByUserId = new Map(allStaff.filter((s) => s.user_id).map((s) => [s.user_id, s]));
+        state.staff = state.staffByUserId.get(appUser.id) || null;
+
         state.roles = (urRes.data || []).map((x) => x.roles).filter(Boolean);
+        state.roleCodes = new Set(state.roles.map((r) => r.code));
         state.academicYears = ayRes.data || [];
         state.terms = termsRes.data || [];
         state.classrooms = classRes.data || [];
-
         state.roomsMap = new Map((roomsRes.data || []).map((r) => [r.id, r]));
         state.subjectsMap = new Map((subjectsRes.data || []).map((s) => [s.id, s]));
         state.taMap = new Map((taRes.data || []).map((ta) => [ta.id, ta]));
+        state.behaviorRules = rulesRes.data || [];
+        state.behaviorRuleMap = new Map(state.behaviorRules.map((b) => [b.id, b]));
 
-        const isAdmin = state.roles.some((r) => r.code === 'ADMIN');
+        const isAdmin = state.roleCodes.has('ADMIN');
         const myStaffId = state.staff?.id || null;
 
-        // Saring opsi agar hanya menampilkan target yang memang boleh DIISI oleh user
-        state.homeroomOptions = state.classrooms.filter((c) =>
-          isAdmin || (myStaffId && c.homeroom_teacher_id === myStaffId)
-        );
+        state.homeroomOptions = state.classrooms.filter((c) => isAdmin || (myStaffId && c.homeroom_teacher_id === myStaffId));
         state.subjectSlotOptions = (slotsRes.data || []).filter((slot) => {
           const ta = state.taMap.get(slot.teaching_assignment_id);
           return isAdmin || (myStaffId && ta && ta.teacher_id === myStaffId);
         });
 
-        // Header UI
+        // Header
         el('schoolName').textContent = `${state.school.name} (${state.school.npsn || '-'})`;
-        el('staffInfo').textContent = state.staff
-          ? `${state.staff.full_name} · ${appUser.username}`
-          : appUser.username;
-        el('roleChips').innerHTML = state.roles
-          .map((r) => `<span class="chip">${escapeHtml(r.name)}</span>`)
-          .join('');
+        el('staffInfo').textContent = state.staff ? `${state.staff.full_name} · ${appUser.username}` : appUser.username;
+        el('roleChips').innerHTML = state.roles.map((r) => `<span class="chip">${escapeHtml(r.name)}</span>`).join('');
+
+        // Populate dropdown Rekap & BK
+        renderRecapClassOptions();
+        renderBkStaticOptions();
 
         el('loginView').classList.add('hidden');
         el('appView').classList.remove('hidden');
 
-        // Pilih mode awal yang tersedia
+        // Arahkan tab awal sesuai peran
         if (state.homeroomOptions.length > 0) {
           await switchMode('HOMEROOM');
+          switchNav('ATTENDANCE');
         } else if (state.subjectSlotOptions.length > 0) {
           await switchMode('SUBJECT');
+          switchNav('ATTENDANCE');
         } else {
+          // Misalnya akun BK atau Kepala Sekolah
           renderTargetOptions();
-          el('rosterList').innerHTML = '<div class="alert alert-warn">Akun ini belum memiliki penugasan kelas wali maupun jadwal mengajar.</div>';
+          el('rosterList').innerHTML = '<div class="alert alert-info">Akun ini tidak memiliki kelas wali atau jadwal mengajar aktif. Gunakan menu Rekap atau Pelanggaran & Prestasi (BK).</div>';
           el('saveBtn').disabled = true;
+          await switchNav('BK');
         }
       } catch (err) {
         console.error(err);
@@ -677,16 +1024,30 @@
       }
     }
 
+    async function switchNav(target) {
+      state.activeNav = target;
+      showAppAlert('');
+      el('navAttendance').classList.toggle('active', target === 'ATTENDANCE');
+      el('navRecap').classList.toggle('active', target === 'RECAP');
+      el('navBk').classList.toggle('active', target === 'BK');
+
+      el('panelAttendance').classList.toggle('hidden', target !== 'ATTENDANCE');
+      el('panelRecap').classList.toggle('hidden', target !== 'RECAP');
+      el('panelBk').classList.toggle('hidden', target !== 'BK');
+
+      if (target === 'BK') await loadBkData();
+      if (target === 'RECAP' && state.recapRows.length === 0 && state.classrooms.length > 0) await loadRecap();
+    }
+
+    // ============================================================
+    // MODUL 1: PRESENSI HARIAN & PER-JP
+    // ============================================================
     async function switchMode(newMode) {
       state.mode = newMode;
       el('tabHomeroom').classList.toggle('active', newMode === 'HOMEROOM');
       el('tabSubject').classList.toggle('active', newMode === 'SUBJECT');
-      el('targetLabel').textContent = newMode === 'HOMEROOM'
-        ? 'Pilih Kelas Wali'
-        : 'Pilih Jadwal Mengajar (Per-JP)';
-      el('journalLabel').textContent = newMode === 'HOMEROOM'
-        ? 'Catatan Harian Wali Kelas (opsional)'
-        : 'Jurnal Mengajar / Materi Pertemuan (opsional)';
+      el('targetLabel').textContent = newMode === 'HOMEROOM' ? 'Pilih Kelas Wali' : 'Pilih Jadwal Mengajar (Per-JP)';
+      el('journalLabel').textContent = newMode === 'HOMEROOM' ? 'Catatan Harian Wali Kelas (opsional)' : 'Jurnal Mengajar / Materi Pertemuan (opsional)';
       renderTargetOptions();
       await loadAttendanceForSelection();
     }
@@ -717,31 +1078,54 @@
           const cls = classMap.get(slot.classroom_id);
           const sub = ta ? state.subjectsMap.get(ta.subject_id) : null;
           const room = state.roomsMap.get(slot.room_id);
-          const tStart = String(slot.start_time).slice(0, 5);
-          const tEnd = String(slot.end_time).slice(0, 5);
-
           const opt = document.createElement('option');
           opt.value = slot.id;
-          opt.textContent = `${DAY_NAMES[slot.day_of_week] || slot.day_of_week} · Jam ${slot.period_number} (${tStart}-${tEnd}) · Kelas ${cls?.name || '-'} · ${sub?.name || '-'} [${room?.code || '-'}]`;
+          opt.textContent = `${DAY_NAMES[slot.day_of_week] || slot.day_of_week} · Jam ${slot.period_number} (${String(slot.start_time).slice(0, 5)}-${String(slot.end_time).slice(0, 5)}) · Kelas ${cls?.name || '-'} · ${sub?.name || '-'} [${room?.code || '-'}]`;
           sel.appendChild(opt);
         });
       }
     }
 
     function resolveTermForHomeroom(academicYearId, dateStr) {
-      const candidates = state.terms.filter(
-        (t) => t.academic_year_id === academicYearId && t.term_type === 'SEMESTER'
-      );
-      const exact = candidates.find((t) => dateStr >= t.start_date && dateStr <= t.end_date);
-      return exact || candidates.find((t) => !t.is_locked) || candidates[0] || null;
+      const candidates = state.terms.filter((t) => t.academic_year_id === academicYearId && t.term_type === 'SEMESTER');
+      return candidates.find((t) => dateStr >= t.start_date && dateStr <= t.end_date)
+          || candidates.find((t) => !t.is_locked) || candidates[0] || null;
+    }
+
+    async function fetchStudentsForClassroom(classroomId, academicYearId) {
+      const { data: enrolls, error: enrErr } = await state.sb
+        .from('class_enrollments')
+        .select('student_id, roll_number')
+        .eq('classroom_id', classroomId)
+        .eq('academic_year_id', academicYearId)
+        .is('left_at', null)
+        .order('roll_number', { ascending: true });
+      if (enrErr) throw enrErr;
+
+      const studentIds = (enrolls || []).map((e) => e.student_id);
+      if (studentIds.length === 0) return [];
+
+      const { data: stuRows, error: stuErr } = await state.sb
+        .from('students')
+        .select('id, nis, full_name, gender')
+        .in('id', studentIds);
+      if (stuErr) throw stuErr;
+
+      const stuMap = new Map((stuRows || []).map((s) => [s.id, s]));
+      (stuRows || []).forEach((s) => state.studentsCache.set(s.id, s));
+
+      return (enrolls || [])
+        .map((e) => {
+          const s = stuMap.get(e.student_id);
+          return s ? { ...s, roll_number: e.roll_number } : null;
+        })
+        .filter(Boolean);
     }
 
     async function loadAttendanceForSelection() {
       showAppAlert('');
       const notice = el('scopeNotice');
       notice.classList.add('hidden');
-      notice.textContent = '';
-
       const targetId = el('targetSelect').value;
       const dateStr = el('sessionDate').value;
 
@@ -755,14 +1139,11 @@
         return;
       }
 
-      el('rosterList').innerHTML = '<p style="color:#475569;font-size:14px;">Memuat daftar siswa...</p>';
+      el('rosterList').innerHTML = '<p class="muted-note">Memuat daftar siswa...</p>';
       el('saveBtn').disabled = true;
 
       try {
-        let classroom = null;
-        let term = null;
-        let slot = null;
-
+        let classroom = null, term = null, slot = null;
         if (state.mode === 'HOMEROOM') {
           classroom = state.homeroomOptions.find((c) => c.id === targetId);
           term = classroom ? resolveTermForHomeroom(classroom.academic_year_id, dateStr) : null;
@@ -771,24 +1152,18 @@
           classroom = slot ? state.classrooms.find((c) => c.id === slot.classroom_id) : null;
           term = slot ? state.terms.find((t) => t.id === slot.term_id) : null;
         }
-
-        if (!classroom || !term) {
-          throw new Error('Periode semester untuk pilihan ini tidak ditemukan.');
-        }
+        if (!classroom || !term) throw new Error('Periode semester tidak ditemukan.');
 
         state.currentClassroomId = classroom.id;
         state.currentTerm = term;
         state.currentSlot = slot;
 
-        // Tampilkan informasi tambahan bila periode terkunci atau hari jadwal berbeda
         const notices = [];
-        if (term.is_locked) {
-          notices.push(`Periode "${term.name}" sudah dikunci (is_locked = true). Presensi hanya bisa dilihat.`);
-        }
+        if (term.is_locked) notices.push(`Periode "${term.name}" sudah dikunci. Presensi hanya bisa dilihat.`);
         if (slot) {
           const pickedDay = getIsoDayOfWeek(dateStr);
           if (pickedDay !== slot.day_of_week) {
-            notices.push(`Info: Jadwal ini untuk hari ${DAY_NAMES[slot.day_of_week]}, sedangkan tanggal yang dipilih hari ${DAY_NAMES[pickedDay]}. (Tetap bisa disimpan untuk uji coba.)`);
+            notices.push(`Info: Jadwal ini untuk hari ${DAY_NAMES[slot.day_of_week]}, sedangkan tanggal dipilih hari ${DAY_NAMES[pickedDay]}. (Tetap bisa disimpan untuk uji coba.)`);
           }
         }
         if (notices.length > 0) {
@@ -801,47 +1176,17 @@
           ? `Kelas ${classroom.name} · ${term.name}`
           : `Kelas ${classroom.name} · ${state.subjectsMap.get(state.taMap.get(slot.teaching_assignment_id)?.subject_id)?.name || ''}`;
 
-        // 1. Ambil daftar penempatan siswa
-        const { data: enrolls, error: enrErr } = await state.sb
-          .from('class_enrollments')
-          .select('student_id, roll_number')
-          .eq('classroom_id', classroom.id)
-          .eq('academic_year_id', classroom.academic_year_id)
-          .is('left_at', null)
-          .order('roll_number', { ascending: true });
-
-        if (enrErr) throw enrErr;
-
-        const studentIds = (enrolls || []).map((e) => e.student_id);
-        let students = [];
-        if (studentIds.length > 0) {
-          const { data: stuRows, error: stuErr } = await state.sb
-            .from('students')
-            .select('id, nis, full_name, gender')
-            .in('id', studentIds);
-          if (stuErr) throw stuErr;
-          const stuMap = new Map((stuRows || []).map((s) => [s.id, s]));
-          students = (enrolls || [])
-            .map((e) => {
-              const s = stuMap.get(e.student_id);
-              return s ? { ...s, roll_number: e.roll_number } : null;
-            })
-            .filter(Boolean);
-        }
+        const students = await fetchStudentsForClassroom(classroom.id, classroom.academic_year_id);
         state.students = students;
 
-        // 2. Cek apakah sesi presensi sudah pernah disimpan
         let sessQuery = state.sb
           .from('attendance_sessions')
           .select('id, topic_journal, created_at')
           .eq('session_scope', state.mode)
           .eq('session_date', dateStr);
-
-        if (state.mode === 'HOMEROOM') {
-          sessQuery = sessQuery.eq('classroom_id', classroom.id);
-        } else {
-          sessQuery = sessQuery.eq('timetable_slot_id', slot.id);
-        }
+        sessQuery = state.mode === 'HOMEROOM'
+          ? sessQuery.eq('classroom_id', classroom.id)
+          : sessQuery.eq('timetable_slot_id', slot.id);
 
         const { data: existingSess, error: sErr } = await sessQuery.maybeSingle();
         if (sErr) throw sErr;
@@ -851,41 +1196,29 @@
 
         const recordsMap = {};
         let lastUpdated = null;
-
         if (existingSess) {
           const { data: recRows, error: rErr } = await state.sb
             .from('attendance_records')
             .select('student_id, status, late_mins, note, updated_at')
             .eq('session_id', existingSess.id);
           if (rErr) throw rErr;
-
           (recRows || []).forEach((r) => {
-            recordsMap[r.student_id] = {
-              status: r.status,
-              late_mins: r.late_mins || 0,
-              note: r.note || ''
-            };
+            recordsMap[r.student_id] = { status: r.status, late_mins: r.late_mins || 0, note: r.note || '' };
             if (!lastUpdated || r.updated_at > lastUpdated) lastUpdated = r.updated_at;
           });
         }
-
-        // Default hadir ('H') bagi siswa yang belum tercatat
         students.forEach((s) => {
-          if (!recordsMap[s.id]) {
-            recordsMap[s.id] = { status: 'H', late_mins: 0, note: '' };
-          }
+          if (!recordsMap[s.id]) recordsMap[s.id] = { status: 'H', late_mins: 0, note: '' };
         });
         state.records = recordsMap;
 
         const badge = el('sessionBadge');
         if (existingSess) {
-          const timeLabel = lastUpdated
-            ? new Date(lastUpdated).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
-            : '';
-          badge.className = 'session-pill pill-saved';
-          badge.textContent = `Tersimpan${timeLabel ? ' · Update ' + timeLabel : ''}`;
+          const t = lastUpdated ? new Date(lastUpdated).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+          badge.className = 'pill pill-ok';
+          badge.textContent = `Tersimpan${t ? ' · Update ' + t : ''}`;
         } else {
-          badge.className = 'session-pill pill-draft';
+          badge.className = 'pill pill-warn';
           badge.textContent = 'Belum disimpan (draf default Hadir)';
         }
 
@@ -909,14 +1242,12 @@
       container.innerHTML = state.students.map((stu) => {
         const rec = state.records[stu.id] || { status: 'H', late_mins: 0, note: '' };
         const btns = STATUS_LIST.map((code) => `
-          <button type="button"
-                  class="status-btn ${rec.status === code ? 'active' : ''}"
-                  data-sid="${escapeHtml(stu.id)}"
-                  data-status="${code}">${code}</button>
+          <button type="button" class="status-btn ${rec.status === code ? 'active' : ''}"
+                  data-sid="${escapeHtml(stu.id)}" data-status="${code}">${code}</button>
         `).join('');
 
         return `
-          <div class="student-row" data-row="${escapeHtml(stu.id)}">
+          <div class="student-row">
             <div>
               <div class="stu-name">${escapeHtml(stu.roll_number ?? '-')}. ${escapeHtml(stu.full_name)}</div>
               <div class="stu-meta">NIS ${escapeHtml(stu.nis)} · ${stu.gender === 'L' ? 'Laki-laki' : 'Perempuan'}</div>
@@ -925,11 +1256,9 @@
             <div class="note-col">
               <input type="number" min="0" max="240" placeholder="Menit"
                      class="late-input ${rec.status === 'T' ? '' : 'hidden'}"
-                     data-late-sid="${escapeHtml(stu.id)}"
-                     value="${escapeHtml(rec.late_mins || 0)}" />
+                     data-late-sid="${escapeHtml(stu.id)}" value="${escapeHtml(rec.late_mins || 0)}" />
               <input type="text" placeholder="Catatan opsional..."
-                     data-note-sid="${escapeHtml(stu.id)}"
-                     value="${escapeHtml(rec.note || '')}" />
+                     data-note-sid="${escapeHtml(stu.id)}" value="${escapeHtml(rec.note || '')}" />
             </div>
           </div>
         `;
@@ -951,36 +1280,32 @@
 
       container.querySelectorAll('[data-late-sid]').forEach((inp) => {
         inp.addEventListener('input', () => {
-          const sid = inp.dataset.lateSid;
-          state.records[sid].late_mins = Math.max(0, parseInt(inp.value, 10) || 0);
+          state.records[inp.dataset.lateSid].late_mins = Math.max(0, parseInt(inp.value, 10) || 0);
         });
       });
-
       container.querySelectorAll('[data-note-sid]').forEach((inp) => {
         inp.addEventListener('input', () => {
-          const sid = inp.dataset.noteSid;
-          state.records[sid].note = inp.value;
+          state.records[inp.dataset.noteSid].note = inp.value;
         });
       });
     }
 
     function updateStats() {
-      const counts = { H: 0, S: 0, I: 0, A: 0, T: 0 };
+      const c = { H: 0, S: 0, I: 0, A: 0, T: 0 };
       state.students.forEach((s) => {
         const st = state.records[s.id]?.status || 'H';
-        if (counts[st] !== undefined) counts[st]++;
+        if (c[st] !== undefined) c[st]++;
       });
       el('statTotal').textContent = state.students.length;
-      el('statH').textContent = counts.H;
-      el('statS').textContent = counts.S;
-      el('statI').textContent = counts.I;
-      el('statA').textContent = counts.A;
-      el('statT').textContent = counts.T;
+      el('statH').textContent = c.H;
+      el('statS').textContent = c.S;
+      el('statI').textContent = c.I;
+      el('statA').textContent = c.A;
+      el('statT').textContent = c.T;
     }
 
     async function saveAttendance() {
       if (!state.currentTerm || state.currentTerm.is_locked || state.students.length === 0) return;
-
       const saveBtn = el('saveBtn');
       saveBtn.disabled = true;
       saveBtn.textContent = 'Menyimpan...';
@@ -991,47 +1316,35 @@
 
       try {
         let sessionId = state.currentSessionId;
-
         if (sessionId) {
-          const { error: upErr } = await state.sb
-            .from('attendance_sessions')
-            .update({ topic_journal: journal })
-            .eq('id', sessionId);
-          if (upErr) throw upErr;
+          const { error } = await state.sb.from('attendance_sessions').update({ topic_journal: journal }).eq('id', sessionId);
+          if (error) throw error;
         } else {
-          const insertPayload = {
-            term_id: state.currentTerm.id,
-            classroom_id: state.currentClassroomId,
-            session_scope: state.mode,
-            timetable_slot_id: state.mode === 'SUBJECT' ? state.currentSlot.id : null,
-            teaching_assignment_id: state.mode === 'SUBJECT' ? state.currentSlot.teaching_assignment_id : null,
-            session_date: dateStr,
-            recorded_by: state.appUser.id,
-            topic_journal: journal
-          };
-
           const { data: newSess, error: insErr } = await state.sb
             .from('attendance_sessions')
-            .insert(insertPayload)
+            .insert({
+              term_id: state.currentTerm.id,
+              classroom_id: state.currentClassroomId,
+              session_scope: state.mode,
+              timetable_slot_id: state.mode === 'SUBJECT' ? state.currentSlot.id : null,
+              teaching_assignment_id: state.mode === 'SUBJECT' ? state.currentSlot.teaching_assignment_id : null,
+              session_date: dateStr,
+              recorded_by: state.appUser.id,
+              topic_journal: journal
+            })
             .select('id')
             .single();
 
           if (insErr) {
-            // Jika sesi baru saja dibuat tab/klik lain, ambil ulang ID-nya
             if (insErr.code === '23505') {
-              let q = state.sb.from('attendance_sessions')
-                .select('id')
-                .eq('session_scope', state.mode)
-                .eq('session_date', dateStr);
+              let q = state.sb.from('attendance_sessions').select('id').eq('session_scope', state.mode).eq('session_date', dateStr);
               q = state.mode === 'HOMEROOM'
                 ? q.eq('classroom_id', state.currentClassroomId)
                 : q.eq('timetable_slot_id', state.currentSlot.id);
               const { data: found, error: fErr } = await q.single();
               if (fErr) throw fErr;
               sessionId = found.id;
-            } else {
-              throw insErr;
-            }
+            } else throw insErr;
           } else {
             sessionId = newSess.id;
           }
@@ -1053,12 +1366,10 @@
           };
         });
 
-        const { error: recErr } = await state.sb
-          .from('attendance_records')
-          .upsert(rows, { onConflict: 'session_id,student_id' });
-
+        const { error: recErr } = await state.sb.from('attendance_records').upsert(rows, { onConflict: 'session_id,student_id' });
         if (recErr) throw recErr;
 
+        state.recapRows = []; // Reset cache rekap agar data baru ditarik ulang
         showAppAlert('Presensi berhasil disimpan ke PostgreSQL Supabase!', 'ok');
         await loadAttendanceForSelection();
       } catch (err) {
@@ -1067,6 +1378,573 @@
       } finally {
         saveBtn.disabled = state.currentTerm?.is_locked || state.students.length === 0;
         saveBtn.textContent = 'Simpan Presensi';
+      }
+    }
+
+    // ============================================================
+    // MODUL 2: REKAP KEHADIRAN & EKSPOR CSV
+    // ============================================================
+    function renderRecapClassOptions() {
+      const sel = el('recapClassSelect');
+      sel.innerHTML = '';
+      if (state.classrooms.length === 0) {
+        sel.innerHTML = '<option value="">Tidak ada kelas</option>';
+        return;
+      }
+      state.classrooms.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `Kelas ${c.name} (Tingkat ${c.grade_level})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function loadRecap() {
+      showAppAlert('');
+      const classId = el('recapClassSelect').value;
+      const scope = el('recapScopeSelect').value;
+      const startDate = el('recapStartDate').value;
+      const endDate = el('recapEndDate').value;
+
+      if (!classId || !startDate || !endDate) return;
+      if (endDate < startDate) {
+        showAppAlert('Tanggal akhir harus sama atau setelah tanggal awal.', 'warn');
+        return;
+      }
+
+      const cls = state.classrooms.find((c) => c.id === classId);
+      if (!cls) return;
+
+      el('loadRecapBtn').disabled = true;
+      el('exportCsvBtn').disabled = true;
+      el('recapTableWrap').innerHTML = '<p class="muted-note">Menghitung rekap...</p>';
+
+      try {
+        const students = await fetchStudentsForClassroom(cls.id, cls.academic_year_id);
+
+        let q = state.sb
+          .from('attendance_sessions')
+          .select('id, session_scope, session_date, teaching_assignment_id, topic_journal, recorded_by')
+          .eq('classroom_id', cls.id)
+          .gte('session_date', startDate)
+          .lte('session_date', endDate)
+          .order('session_date', { ascending: false });
+
+        if (scope !== 'ALL') q = q.eq('session_scope', scope);
+
+        const { data: sessions, error: sErr } = await q;
+        if (sErr) throw sErr;
+
+        const sessList = sessions || [];
+        const sessIds = sessList.map((s) => s.id);
+
+        let recs = [];
+        if (sessIds.length > 0) {
+          const { data: recRows, error: rErr } = await state.sb
+            .from('attendance_records')
+            .select('session_id, student_id, status, late_mins')
+            .in('session_id', sessIds);
+          if (rErr) throw rErr;
+          recs = recRows || [];
+        }
+
+        const perSessCount = new Map();
+        const agg = new Map();
+        students.forEach((s) => {
+          agg.set(s.id, {
+            roll_number: s.roll_number,
+            nis: s.nis,
+            full_name: s.full_name,
+            H: 0, S: 0, I: 0, A: 0, T: 0,
+            late_mins: 0, total: 0
+          });
+        });
+
+        const totals = { H: 0, S: 0, I: 0, A: 0, T: 0 };
+        recs.forEach((r) => {
+          perSessCount.set(r.session_id, (perSessCount.get(r.session_id) || 0) + 1);
+          const row = agg.get(r.student_id);
+          if (row && row[r.status] !== undefined) {
+            row[r.status]++;
+            row.total++;
+            if (r.status === 'T') row.late_mins += Number(r.late_mins || 0);
+          }
+          if (totals[r.status] !== undefined) totals[r.status]++;
+        });
+
+        state.recapRows = Array.from(agg.values());
+        state.recapMeta = { className: cls.name, scope, startDate, endDate };
+
+        el('rStatSess').textContent = sessList.length;
+        el('rStatH').textContent = totals.H;
+        el('rStatS').textContent = totals.S;
+        el('rStatI').textContent = totals.I;
+        el('rStatA').textContent = totals.A;
+        el('rStatT').textContent = totals.T;
+
+        if (state.recapRows.length === 0) {
+          el('recapTableWrap').innerHTML = '<div class="alert alert-info" style="margin-bottom:0;">Belum ada siswa di kelas ini.</div>';
+        } else {
+          const rowsHtml = state.recapRows.map((r) => {
+            const pct = r.total > 0 ? (((r.H + r.T) / r.total) * 100).toFixed(1) + '%' : '-';
+            return `
+              <tr>
+                <td class="num">${escapeHtml(r.roll_number ?? '-')}</td>
+                <td>${escapeHtml(r.nis)}</td>
+                <td><strong>${escapeHtml(r.full_name)}</strong></td>
+                <td class="num c-ok"><strong>${r.H}</strong></td>
+                <td class="num c-warn"><strong>${r.S}</strong></td>
+                <td class="num c-info"><strong>${r.I}</strong></td>
+                <td class="num c-danger"><strong>${r.A}</strong></td>
+                <td class="num c-late"><strong>${r.T}</strong></td>
+                <td class="num">${r.late_mins}</td>
+                <td class="num">${r.total}</td>
+                <td class="num"><strong>${pct}</strong></td>
+              </tr>
+            `;
+          }).join('');
+          el('recapTableWrap').innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>NIS</th>
+                  <th>Nama Siswa</th>
+                  <th class="num">H</th>
+                  <th class="num">S</th>
+                  <th class="num">I</th>
+                  <th class="num">A</th>
+                  <th class="num">T</th>
+                  <th class="num">Telat (mnt)</th>
+                  <th class="num">Total</th>
+                  <th class="num">% Hadir</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+        }
+
+        if (sessList.length === 0) {
+          el('recapSessionsWrap').innerHTML = '<p class="muted-note">Belum ada sesi presensi tersimpan pada filter ini.</p>';
+        } else {
+          const sHtml = sessList.map((sess) => {
+            const ta = sess.teaching_assignment_id ? state.taMap.get(sess.teaching_assignment_id) : null;
+            const subName = ta ? (state.subjectsMap.get(ta.subject_id)?.name || 'Mapel') : 'Mapel lain';
+            const scopeLbl = sess.session_scope === 'HOMEROOM' ? 'Harian (Wali)' : `Per-JP (${subName})`;
+            const recorder = state.staffByUserId.get(sess.recorded_by)?.full_name || '-';
+            return `
+              <tr>
+                <td>${escapeHtml(sess.session_date)}</td>
+                <td><span class="pill ${sess.session_scope === 'HOMEROOM' ? 'pill-info' : 'pill-late'}">${escapeHtml(scopeLbl)}</span></td>
+                <td>${escapeHtml(recorder)}</td>
+                <td>${escapeHtml(sess.topic_journal || '-')}</td>
+                <td class="num">${perSessCount.get(sess.id) || 0} siswa</td>
+              </tr>
+            `;
+          }).join('');
+          el('recapSessionsWrap').innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Cakupan</th>
+                  <th>Dicatat Oleh</th>
+                  <th>Catatan / Jurnal</th>
+                  <th class="num">Tercatat</th>
+                </tr>
+              </thead>
+              <tbody>${sHtml}</tbody>
+            </table>
+          `;
+        }
+
+        el('exportCsvBtn').disabled = state.recapRows.length === 0;
+      } catch (err) {
+        console.error(err);
+        showAppAlert(`Gagal memuat rekap: ${err.message || err}`, 'error');
+        el('recapTableWrap').innerHTML = '';
+      } finally {
+        el('loadRecapBtn').disabled = false;
+      }
+    }
+
+    function exportRecapCsv() {
+      if (!state.recapRows.length || !state.recapMeta) return;
+      const header = ['No Absen', 'NIS', 'Nama Siswa', 'Hadir (H)', 'Sakit (S)', 'Izin (I)', 'Alfa (A)', 'Terlambat (T)', 'Total Menit Terlambat', 'Total Catatan', '% Hadir'];
+      const lines = [header.map(csvCell).join(',')];
+
+      state.recapRows.forEach((r) => {
+        const pct = r.total > 0 ? (((r.H + r.T) / r.total) * 100).toFixed(1) + '%' : '-';
+        lines.push([r.roll_number ?? '', r.nis, r.full_name, r.H, r.S, r.I, r.A, r.T, r.late_mins, r.total, pct].map(csvCell).join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rekap-presensi-${state.recapMeta.className}-${state.recapMeta.startDate}-sd-${state.recapMeta.endDate}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ============================================================
+    // MODUL 3: PELANGGARAN & PRESTASI (BK)
+    // ============================================================
+    function renderBkStaticOptions() {
+      const ySel = el('bkYearSelect');
+      ySel.innerHTML = '';
+      state.academicYears.forEach((ay) => {
+        const opt = document.createElement('option');
+        opt.value = ay.id;
+        opt.textContent = ay.name + (ay.is_active ? ' (Aktif)' : '');
+        ySel.appendChild(opt);
+      });
+
+      const rSel = el('bkRuleSelect');
+      rSel.innerHTML = '';
+      state.behaviorRules.forEach((br) => {
+        const opt = document.createElement('option');
+        opt.value = br.id;
+        const prefix = br.rule_type === 'VIOLATION' ? '[PEL]' : '[PRE]';
+        const pts = br.points > 0 ? `+${br.points}` : String(br.points);
+        opt.textContent = `${prefix} ${br.code} · ${br.title} (${pts} poin)`;
+        rSel.appendChild(opt);
+      });
+
+      const canCreate = canReportBk();
+      el('bkFormCard').classList.toggle('hidden', !canCreate);
+      el('bkStaffOnlyFields').classList.toggle('hidden', !isAdminOrBk());
+      el('bkRoleHint').textContent = isAdminOrBk()
+        ? 'Peran Admin/BK: dapat menetapkan status awal & menindaklanjuti semua catatan.'
+        : 'Peran Guru/Wali Kelas: laporan masuk sebagai status OPEN untuk ditindaklanjuti Guru BK.';
+    }
+
+    async function loadBkData() {
+      const yearId = el('bkYearSelect').value;
+      if (!yearId) return;
+
+      el('bkListWrap').innerHTML = '<p class="muted-note">Memuat catatan BK...</p>';
+      try {
+        // Filter kelas pada tahun ajaran terpilih
+        const yearClasses = state.classrooms.filter((c) => c.academic_year_id === yearId);
+        const classSel = el('bkClassSelect');
+        const prevClass = classSel.value;
+        classSel.innerHTML = '<option value="ALL">Semua Kelas Terlihat</option>';
+        yearClasses.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = `Kelas ${c.name}`;
+          classSel.appendChild(opt);
+        });
+        if (yearClasses.some((c) => c.id === prevClass)) classSel.value = prevClass;
+
+        // Ambil penempatan siswa + daftar siswa + kejadian BK secara paralel
+        const [enrRes, stuRes, incRes] = await Promise.all([
+          state.sb.from('class_enrollments').select('student_id, classroom_id, roll_number').eq('academic_year_id', yearId).is('left_at', null),
+          state.sb.from('students').select('id, nis, full_name, gender').eq('school_id', state.school.id).order('full_name', { ascending: true }),
+          state.sb.from('behavior_incidents')
+            .select('id, academic_year_id, student_id, rule_id, incident_date, points_snapshot, description, action_taken, status, reported_by, handled_by, created_at')
+            .eq('academic_year_id', yearId)
+            .order('incident_date', { ascending: false })
+            .order('created_at', { ascending: false })
+        ]);
+
+        for (const r of [enrRes, stuRes, incRes]) {
+          if (r.error) throw r.error;
+        }
+
+        (stuRes.data || []).forEach((s) => state.studentsCache.set(s.id, s));
+        state.bkEnrollments = enrRes.data || [];
+        state.bkIncidents = incRes.data || [];
+
+        renderBkStudentOptions();
+        renderBkStatsAndSummary();
+        renderBkIncidents();
+      } catch (err) {
+        console.error(err);
+        showAppAlert(`Gagal memuat data BK: ${err.message || err}`, 'error');
+        el('bkListWrap').innerHTML = '';
+      }
+    }
+
+    function renderBkStudentOptions() {
+      const classId = el('bkClassSelect').value;
+      const stuSel = el('bkStudentSelect');
+      const prevStu = stuSel.value;
+      const classMap = new Map(state.classrooms.map((c) => [c.id, c.name]));
+
+      const filtered = state.bkEnrollments
+        .filter((e) => classId === 'ALL' || e.classroom_id === classId)
+        .map((e) => {
+          const stu = state.studentsCache.get(e.student_id);
+          return stu ? { ...stu, className: classMap.get(e.classroom_id) || '-', roll_number: e.roll_number } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.className.localeCompare(b.className) || (a.roll_number ?? 999) - (b.roll_number ?? 999));
+
+      stuSel.innerHTML = '';
+      if (filtered.length === 0) {
+        stuSel.innerHTML = '<option value="">Tidak ada siswa pada kelas ini</option>';
+        return;
+      }
+      filtered.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `[${s.className}] ${s.roll_number ?? '-'}. ${s.full_name} (NIS ${s.nis})`;
+        stuSel.appendChild(opt);
+      });
+      if (filtered.some((s) => s.id === prevStu)) stuSel.value = prevStu;
+    }
+
+    async function submitBkIncident(e) {
+      e.preventDefault();
+      if (!canReportBk()) return;
+      showAppAlert('');
+
+      const btn = el('bkSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const yearId = el('bkYearSelect').value;
+      const studentId = el('bkStudentSelect').value;
+      const ruleId = el('bkRuleSelect').value;
+      const rule = state.behaviorRuleMap.get(ruleId);
+      const incidentDate = el('bkDate').value;
+      const description = el('bkDesc').value.trim() || null;
+
+      const payload = {
+        academic_year_id: yearId,
+        student_id: studentId,
+        rule_id: ruleId,
+        incident_date: incidentDate,
+        points_snapshot: rule ? rule.points : 0, // Tetap ditimpa otomatis oleh trigger DB
+        description,
+        reported_by: state.appUser.id,
+        status: 'OPEN',
+        handled_by: null,
+        action_taken: null
+      };
+
+      if (isAdminOrBk()) {
+        const chosenStatus = el('bkStatusSelect').value;
+        payload.status = chosenStatus;
+        payload.action_taken = el('bkActionInput').value.trim() || null;
+        if (chosenStatus !== 'OPEN') payload.handled_by = state.staff?.id || null;
+      }
+
+      try {
+        const { error } = await state.sb.from('behavior_incidents').insert(payload);
+        if (error) throw error;
+
+        el('bkDesc').value = '';
+        el('bkActionInput').value = '';
+        el('bkStatusSelect').value = 'OPEN';
+        showAppAlert('Catatan pelanggaran/prestasi berhasil disimpan & tercatat di audit log!', 'ok');
+        await loadBkData();
+      } catch (err) {
+        console.error(err);
+        showAppAlert(`Gagal menyimpan catatan BK: ${err.message || err}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Catatan';
+      }
+    }
+
+    function renderBkStatsAndSummary() {
+      let viol = 0, merit = 0, open = 0;
+      const classByStu = new Map();
+      const classMap = new Map(state.classrooms.map((c) => [c.id, c.name]));
+      state.bkEnrollments.forEach((e) => classByStu.set(e.student_id, classMap.get(e.classroom_id) || '-'));
+
+      const perStu = new Map();
+      state.bkIncidents.forEach((inc) => {
+        const rule = state.behaviorRuleMap.get(inc.rule_id);
+        const isViol = rule ? rule.rule_type === 'VIOLATION' : inc.points_snapshot < 0;
+        if (isViol) viol++; else merit++;
+        if (inc.status === 'OPEN') open++;
+
+        const cur = perStu.get(inc.student_id) || { viol: 0, merit: 0, open: 0, netPoints: 0 };
+        if (isViol) cur.viol++; else cur.merit++;
+        if (inc.status === 'OPEN') cur.open++;
+        cur.netPoints += Number(inc.points_snapshot || 0);
+        perStu.set(inc.student_id, cur);
+      });
+
+      el('bkStatTotal').textContent = state.bkIncidents.length;
+      el('bkStatViol').textContent = viol;
+      el('bkStatMerit').textContent = merit;
+      el('bkStatOpen').textContent = open;
+
+      if (perStu.size === 0) {
+        el('bkSummaryWrap').innerHTML = '<p class="muted-note">Belum ada catatan pelanggaran atau prestasi pada tahun ajaran ini.</p>';
+        return;
+      }
+
+      const rows = Array.from(perStu.entries())
+        .map(([stuId, d]) => ({ stu: state.studentsCache.get(stuId), className: classByStu.get(stuId) || '-', ...d }))
+        .sort((a, b) => a.netPoints - b.netPoints);
+
+      el('bkSummaryWrap').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Kelas</th>
+              <th>Nama Siswa</th>
+              <th class="num">Pelanggaran</th>
+              <th class="num">Prestasi</th>
+              <th class="num">OPEN</th>
+              <th class="num">Skor Bersih</th>
+              <th>Status Pantau</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => {
+              const badge = r.netPoints <= -20
+                ? '<span class="pill pill-danger">Perlu Perhatian</span>'
+                : r.netPoints < 0
+                  ? '<span class="pill pill-warn">Pantau</span>'
+                  : '<span class="pill pill-ok">Baik</span>';
+              const scoreCls = r.netPoints < 0 ? 'c-danger' : r.netPoints > 0 ? 'c-ok' : '';
+              const scoreTxt = r.netPoints > 0 ? `+${r.netPoints}` : String(r.netPoints);
+              return `
+                <tr>
+                  <td>${escapeHtml(r.className)}</td>
+                  <td><strong>${escapeHtml(r.stu?.full_name || 'Siswa')}</strong></td>
+                  <td class="num">${r.viol}</td>
+                  <td class="num">${r.merit}</td>
+                  <td class="num">${r.open}</td>
+                  <td class="num ${scoreCls}"><strong>${scoreTxt}</strong></td>
+                  <td>${badge}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function statusPillClass(status) {
+      if (status === 'OPEN') return 'pill-warn';
+      if (status === 'ESCALATED') return 'pill-danger';
+      if (status === 'HANDLED') return 'pill-info';
+      return 'pill-ok';
+    }
+
+    function renderBkIncidents() {
+      const wrap = el('bkListWrap');
+      const fType = el('bkFilterType').value;
+      const fStatus = el('bkFilterStatus').value;
+      const fSearch = el('bkFilterSearch').value.trim().toLowerCase();
+
+      const classByStu = new Map();
+      const classMap = new Map(state.classrooms.map((c) => [c.id, c.name]));
+      state.bkEnrollments.forEach((e) => classByStu.set(e.student_id, classMap.get(e.classroom_id) || '-'));
+
+      const filtered = state.bkIncidents.filter((inc) => {
+        const rule = state.behaviorRuleMap.get(inc.rule_id);
+        const stu = state.studentsCache.get(inc.student_id);
+        if (fType !== 'ALL' && rule?.rule_type !== fType) return false;
+        if (fStatus !== 'ALL' && inc.status !== fStatus) return false;
+        if (fSearch) {
+          const hay = `${stu?.full_name || ''} ${stu?.nis || ''} ${rule?.title || ''} ${inc.description || ''}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        wrap.innerHTML = '<div class="alert alert-info" style="margin-bottom:0;">Tidak ada catatan yang cocok dengan filter.</div>';
+        return;
+      }
+
+      wrap.innerHTML = filtered.map((inc) => {
+        const rule = state.behaviorRuleMap.get(inc.rule_id);
+        const stu = state.studentsCache.get(inc.student_id);
+        const isViol = rule ? rule.rule_type === 'VIOLATION' : inc.points_snapshot < 0;
+        const ptsTxt = inc.points_snapshot > 0 ? `+${inc.points_snapshot}` : String(inc.points_snapshot);
+        const reporter = state.staffByUserId.get(inc.reported_by)?.full_name || 'Staf';
+        const handler = inc.handled_by ? (state.staffById.get(inc.handled_by)?.full_name || 'BK') : null;
+        const canEdit = isAdminOrBk() || (inc.reported_by === state.appUser.id && inc.status === 'OPEN');
+
+        return `
+          <article class="incident-card">
+            <div class="inc-top">
+              <div>
+                <div class="stu-name">${escapeHtml(stu?.full_name || 'Siswa')} <span class="muted-note">· Kelas ${escapeHtml(classByStu.get(inc.student_id) || '-')}</span></div>
+                <div class="stu-meta">${escapeHtml(inc.incident_date)} · Pelapor: ${escapeHtml(reporter)}${handler ? ' · Ditangani: ' + escapeHtml(handler) : ''}</div>
+              </div>
+              <div class="inc-badges">
+                <span class="pill ${isViol ? 'pill-danger' : 'pill-ok'}">${isViol ? 'Pelanggaran' : 'Prestasi'} ${ptsTxt}</span>
+                <span class="pill ${statusPillClass(inc.status)}">${escapeHtml(inc.status)}</span>
+                ${canEdit ? `<button class="btn btn-secondary btn-sm" type="button" data-edit-id="${escapeHtml(inc.id)}">${isAdminOrBk() ? 'Tindak Lanjut' : 'Edit'}</button>` : ''}
+              </div>
+            </div>
+            <div class="inc-body"><strong>${escapeHtml(rule?.code || '')} — ${escapeHtml(rule?.title || 'Aturan')}</strong></div>
+            ${inc.description ? `<div class="inc-body">${escapeHtml(inc.description)}</div>` : ''}
+            ${inc.action_taken ? `<div class="inc-action"><strong>Tindak lanjut:</strong> ${escapeHtml(inc.action_taken)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('[data-edit-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openEditModal(btn.dataset.editId));
+      });
+    }
+
+    function openEditModal(incId) {
+      const inc = state.bkIncidents.find((x) => x.id === incId);
+      if (!inc) return;
+      const stu = state.studentsCache.get(inc.student_id);
+      const rule = state.behaviorRuleMap.get(inc.rule_id);
+
+      el('editIncidentId').value = inc.id;
+      el('editModalTitle').textContent = isAdminOrBk() ? 'Tindak Lanjut Catatan BK' : 'Edit Keterangan Laporan';
+      el('editModalMeta').textContent = `${stu?.full_name || 'Siswa'} · ${rule?.title || ''} (${inc.incident_date})`;
+      el('editDesc').value = inc.description || '';
+      el('editStatus').value = inc.status;
+      el('editActionTaken').value = inc.action_taken || '';
+      el('editBkFields').classList.toggle('hidden', !isAdminOrBk());
+      el('editModalError').classList.add('hidden');
+      el('editModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      el('editModal').classList.add('hidden');
+    }
+
+    async function saveIncidentEdit(e) {
+      e.preventDefault();
+      const incId = el('editIncidentId').value;
+      const errBox = el('editModalError');
+      errBox.classList.add('hidden');
+      el('editSaveBtn').disabled = true;
+
+      try {
+        let payload = { description: el('editDesc').value.trim() || null };
+        if (isAdminOrBk()) {
+          const st = el('editStatus').value;
+          payload = {
+            ...payload,
+            status: st,
+            action_taken: el('editActionTaken').value.trim() || null,
+            handled_by: st === 'OPEN' ? null : (state.staff?.id || null)
+          };
+        }
+
+        const { error } = await state.sb.from('behavior_incidents').update(payload).eq('id', incId);
+        if (error) throw error;
+
+        closeEditModal();
+        showAppAlert('Perubahan catatan berhasil disimpan & tercatat di audit log.', 'ok');
+        await loadBkData();
+      } catch (err) {
+        errBox.textContent = `Gagal menyimpan: ${err.message || err}`;
+        errBox.classList.remove('hidden');
+      } finally {
+        el('editSaveBtn').disabled = false;
       }
     }
   </script>
